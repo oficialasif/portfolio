@@ -15,7 +15,7 @@ const Testimonial = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
-          className="relative bg-dark-lighter/50 backdrop-blur-md rounded-2xl md:rounded-3xl p-8 md:p-12 border border-accent-orange/20 shadow-2xl hover:border-accent-orange/40 transition-all duration-300 hover:shadow-accent-orange/10"
+          className="relative bg-dark-lighter/50 backdrop-blur-md rounded-2xl md:rounded-3xl p-8 md:p-12 border border-accent-purple/20 shadow-2xl hover:border-accent-purple/40 transition-all duration-300 hover:shadow-accent-purple/10"
         >
           {/* Quote Icon */}
           <motion.div
@@ -25,7 +25,7 @@ const Testimonial = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mb-6"
           >
-            <Quote size={60} className="text-accent-orange/50" />
+            <Quote size={60} className="text-accent-purple/50" />
           </motion.div>
 
           {/* Quote Text */}
@@ -50,10 +50,10 @@ const Testimonial = () => {
             className="flex items-center gap-4"
           >
             {/* Avatar */}
-            <div className="w-16 h-16 rounded-full bg-gradient-orange p-0.5">
+            <div className="w-16 h-16 rounded-full bg-gradient-cosmic p-0.5">
               <div className="w-full h-full rounded-full bg-dark-bg flex items-center justify-center">
-                <div className="w-12 h-12 rounded-full bg-accent-orange/20 flex items-center justify-center">
-                  <span className="text-accent-orange font-heading text-xl">
+                <div className="w-12 h-12 rounded-full bg-accent-purple/20 flex items-center justify-center">
+                  <span className="text-accent-purple font-heading text-xl">
                     SC
                   </span>
                 </div>
@@ -72,7 +72,7 @@ const Testimonial = () => {
           </motion.div>
 
           {/* Glowing Effect */}
-          <div className="absolute top-0 left-0 w-full h-full bg-gradient-orange opacity-0 hover:opacity-5 rounded-2xl md:rounded-3xl transition-opacity duration-500 -z-10 blur-2xl"></div>
+          <div className="absolute top-0 left-0 w-full h-full bg-gradient-cosmic opacity-0 hover:opacity-5 rounded-2xl md:rounded-3xl transition-opacity duration-500 -z-10 blur-2xl"></div>
         </motion.div>
       </div>
     </section>

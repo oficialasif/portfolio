@@ -79,7 +79,7 @@ const VideoPlayer = ({ videoUrl, isFullscreen, onClose }: VideoPlayerProps) => {
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 z-10 w-12 h-12 rounded-full bg-dark-lighter/90 hover:bg-accent-orange flex items-center justify-center transition-all duration-300 group"
+            className="absolute top-4 right-4 z-10 w-12 h-12 rounded-full bg-dark-lighter/90 hover:bg-accent-purple flex items-center justify-center transition-all duration-300 group"
           >
             <X
               size={24}
@@ -88,7 +88,7 @@ const VideoPlayer = ({ videoUrl, isFullscreen, onClose }: VideoPlayerProps) => {
           </button>
 
           {/* Video Container */}
-          <div className="relative w-full h-full rounded-lg overflow-hidden border-2 border-accent-orange/30">
+          <div className="relative w-full h-full rounded-lg overflow-hidden border-2 border-accent-purple/30">
             <iframe
               ref={iframeRef}
               src={embedUrl}

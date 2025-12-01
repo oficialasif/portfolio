@@ -2,60 +2,16 @@
 
 import { motion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
+import { projects } from "@/data/projects";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-const Projects = () => {
-  // Add your YouTube or Google Drive video URLs here
-  // YouTube format: https://www.youtube.com/watch?v=VIDEO_ID
-  // Google Drive format: https://drive.google.com/file/d/FILE_ID/view
-  const projects = [
-    {
-      id: 1,
-      title: "Wedding Cinematic Film",
-      category: "Wedding",
-      description: "A breathtaking wedding film capturing every magical moment.",
-      videoUrl: "https://youtu.be/YpOnMrDDsiM?si=pjDu93ZK01-HaTnR",
-    },
-    {
-      id: 2,
-      title: "Corporate Brand Video",
-      category: "Corporate",
-      description: "Professional brand story that connects with the audience.",
-      // videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID",
-      videoUrl: "https://youtu.be/YpOnMrDDsiM?si=pjDu93ZK01-HaTnR",
-    },
-    {
-      id: 3,
-      title: "Product Launch Campaign",
-      category: "Commercial",
-      description: "Dynamic product showcase with stunning visuals.",
-      // videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID",
-      videoUrl: "https://youtu.be/YpOnMrDDsiM?si=pjDu93ZK01-HaTnR",
-    },
-    {
-      id: 4,
-      title: "Music Video Production",
-      category: "Entertainment",
-      description: "Energetic music video with creative storytelling.",
-      // videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID",
-      videoUrl: "https://youtu.be/YpOnMrDDsiM?si=pjDu93ZK01-HaTnR",
-    },
-    {
-      id: 5,
-      title: "Documentary Series",
-      category: "Documentary",
-      description: "In-depth documentary exploring real stories.",
-      // videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID",
-      videoUrl: "https://youtu.be/YpOnMrDDsiM?si=pjDu93ZK01-HaTnR",
-    },
-    {
-      id: 6,
-      title: "Event Coverage",
-      category: "Event",
-      description: "Comprehensive event documentation and highlights.",
-      // videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID",
-      videoUrl: "https://youtu.be/YpOnMrDDsiM?si=pjDu93ZK01-HaTnR",
-    },
-  ];
+interface ProjectsProps {
+  limit?: number;
+}
+
+const Projects = ({ limit }: ProjectsProps) => {
+  const displayedProjects = limit ? projects.slice(0, limit) : projects;
 
   return (
     <section
@@ -75,20 +31,41 @@ const Projects = () => {
             Projects
           </h2>
           <p className="text-gray-400 font-body text-lg md:text-xl max-w-2xl mx-auto">
-            Explore my latest work and creative videography projects
+            Explore my latest web development projects and applications
           </p>
         </motion.div>
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {projects.map((project, index) => (
+          {displayedProjects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
+
+        {/* View All Button */}
+        {limit && projects.length > limit && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="flex justify-center mt-12"
+          >
+            <Link href="/projects">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="group flex items-center gap-2 px-8 py-3 rounded-full bg-gradient-cosmic text-white font-medium shadow-lg shadow-accent-purple/20 hover:shadow-accent-purple/40 transition-all duration-300"
+              >
+                View All Projects
+                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform duration-300" />
+              </motion.button>
+            </Link>
+          </motion.div>
+        )}
       </div>
     </section>
   );
 };
 
 export default Projects;
-

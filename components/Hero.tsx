@@ -1,44 +1,48 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { Play, Camera, Video, Film, Mic, Palette, Sliders } from "lucide-react";
+import { motion } from "framer-motion";
+import { Linkedin, Github, Facebook, Code, Braces, Smartphone, Palette, FileCode } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [showTrailer, setShowTrailer] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [currentTitle, setCurrentTitle] = useState(0);
+  const [displayText, setDisplayText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const titles = ["Web Developer", "UI/UX Designer"];
 
   const floatingIcons = [
-    { icon: Camera, delay: 0, position: { top: "10%", left: "15%" } },
-    { icon: Video, delay: 0.2, position: { top: "20%", right: "10%" } },
-    { icon: Film, delay: 0.4, position: { top: "40%", left: "5%" } },
-    { icon: Mic, delay: 0.6, position: { bottom: "30%", left: "12%" } },
-    { icon: Play, delay: 0.8, position: { bottom: "20%", right: "15%" } },
-    { icon: Palette, delay: 1, position: { top: "60%", right: "8%" } },
-    { icon: Sliders, delay: 1.2, position: { bottom: "50%", right: "5%" } },
+    { icon: Code, delay: 0, position: { top: "10%", left: "15%" }, label: "HTML" },
+    { icon: Palette, delay: 0.2, position: { top: "20%", right: "10%" }, label: "CSS" },
+    { icon: FileCode, delay: 0.4, position: { top: "40%", left: "5%" }, label: "JS" },
+    { icon: Braces, delay: 0.6, position: { bottom: "30%", left: "12%" }, label: "React" },
+    { icon: Smartphone, delay: 0.8, position: { bottom: "20%", right: "15%" }, label: "Flutter" },
   ];
 
-  const handleBookNow = () => {
-    // Scroll to contact section or trigger booking modal
-    const contactSection = document.getElementById("contact");
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  // Play video when hover popup appears
+  // Typewriter effect
   useEffect(() => {
-    if (showTrailer && videoRef.current) {
-      videoRef.current.play().catch((e) => {
-        // Handle autoplay restrictions
-        console.log("Autoplay prevented:", e);
-      });
-    } else if (!showTrailer && videoRef.current) {
-      videoRef.current.pause();
-    }
-  }, [showTrailer]);
+    const currentText = titles[currentTitle];
+    const timeout = setTimeout(() => {
+      if (!isDeleting) {
+        if (displayText.length < currentText.length) {
+          setDisplayText(currentText.slice(0, displayText.length + 1));
+        } else {
+          setTimeout(() => setIsDeleting(true), 2000);
+        }
+      } else {
+        if (displayText.length > 0) {
+          setDisplayText(currentText.slice(0, displayText.length - 1));
+        } else {
+          setIsDeleting(false);
+          setCurrentTitle((prev) => (prev + 1) % titles.length);
+        }
+      }
+    }, isDeleting ? 50 : 150);
+
+    return () => clearTimeout(timeout);
+  }, [displayText, isDeleting, currentTitle, titles]);
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 md:pt-32 pb-20 overflow-hidden">
@@ -56,9 +60,9 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-accent-orange font-body text-lg md:text-xl font-medium"
+              className="text-accent-purple font-body text-lg md:text-xl font-medium"
             >
-              Hey, I am Sifat
+              Hey, I am Asif
             </motion.p>
 
             {/* Main Heading */}
@@ -68,7 +72,8 @@ const Hero = () => {
               transition={{ duration: 0.8, delay: 0.6 }}
               className="font-heading text-6xl md:text-7xl lg:text-8xl font-bold text-white uppercase tracking-wider leading-tight"
             >
-              Videographer
+              {displayText}
+              <span className="animate-pulse">|</span>
             </motion.h1>
 
             {/* Subtext */}
@@ -78,81 +83,52 @@ const Hero = () => {
               transition={{ duration: 0.6, delay: 0.8 }}
               className="text-gray-300 font-body text-base md:text-lg lg:text-xl max-w-xl mx-auto lg:mx-0"
             >
-              Capturing moments that matter most. Bringing your vision to life
-              through cinematic storytelling and professional videography.
+              Building modern, responsive web applications and creating beautiful user experiences.
+              Let's bring your ideas to life with clean code and stunning design.
             </motion.p>
 
-            {/* CTA Buttons */}
+            {/* Social Media Icons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 1 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+              className="flex gap-4 justify-center lg:justify-start"
             >
-              <motion.button
-                onClick={handleBookNow}
-                whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(255, 122, 0, 0.5)" }}
+              {/* LinkedIn */}
+              <motion.a
+                href="https://www.linkedin.com/in/oficialasif"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.1, y: -5 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 rounded-full bg-gradient-orange text-white font-body font-semibold text-lg flex items-center justify-center gap-3 shadow-lg hover:shadow-accent-orange/50 transition-all duration-300"
+                className="w-14 h-14 rounded-full bg-gradient-cosmic flex items-center justify-center shadow-lg hover:shadow-accent-purple/50 transition-all duration-300"
               >
-                Book Now
-                <Play size={20} fill="white" />
-              </motion.button>
+                <Linkedin size={24} className="text-white" />
+              </motion.a>
 
-              <div className="relative">
-                <motion.div
-                  className="relative"
-                  onMouseEnter={() => setShowTrailer(true)}
-                  onMouseLeave={() => setShowTrailer(false)}
-                >
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="px-8 py-4 rounded-full border-2 border-white/30 text-white font-body font-semibold text-lg hover:border-accent-orange hover:bg-accent-orange/10 transition-all duration-300 flex items-center justify-center gap-3"
-                  >
-                    <Play size={20} />
-                    Trailer
-                  </motion.button>
+              {/* GitHub */}
+              <motion.a
+                href="https://github.com/oficialasif"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.1, y: -5 }}
+                whileTap={{ scale: 0.95 }}
+                className="w-14 h-14 rounded-full bg-gradient-cosmic flex items-center justify-center shadow-lg hover:shadow-accent-purple/50 transition-all duration-300"
+              >
+                <Github size={24} className="text-white" />
+              </motion.a>
 
-                  {/* Circular Video Popup on Hover */}
-                  <AnimatePresence>
-                    {showTrailer && (
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0 }}
-                        transition={{ duration: 0.3 }}
-                        onMouseEnter={() => setShowTrailer(true)}
-                        onMouseLeave={() => setShowTrailer(false)}
-                        // className="absolute top-full left-1/2 transform -translate-x-1/2 mt-4 w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-accent-orange shadow-2xl shadow-accent-orange/50 z-50"
-                        // style={{ clipPath: "circle(50% at 50% 50%)" }}
-
-//                         className="absolute left-full top-1/2 transform -translate-y-4/8 translate-x-4 w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-accent-orange shadow-2xl shadow-accent-orange/50 z-50"
-// style={{ clipPath: "circle(50% at 50% 50%)" }}
-// className="absolute left-full top-1/3 transform -translate-y-1/2 translate-x-6 w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-accent-orange shadow-2xl shadow-accent-orange/50 z-50"
-// style={{ clipPath: "circle(50% at 50% 50%)" }}
-
-// className="absolute left-full top-0 transform -translate-y-2/3 translate-x-6 w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-accent-orange shadow-2xl shadow-accent-orange/50 z-50"
-// style={{ clipPath: "circle(50% at 50% 50%)" }}
-className="absolute left-full top-[-300%] transform -translate-y-1/2 translate-x-8 w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-accent-orange shadow-2xl shadow-accent-orange/50 z-50"
-style={{ clipPath: "circle(50% at 50% 50%)" }}
-
-                      >
-                        <video
-                          ref={videoRef}
-                          src="/trailer.mp4"
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          className="w-full h-full object-cover"
-                        />
-                        <div className="absolute inset-0 rounded-full ring-4 ring-accent-orange/30 pointer-events-none"></div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              </div>
+              {/* Facebook */}
+              <motion.a
+                href="https://www.facebook.com/OficialAsif2"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.1, y: -5 }}
+                whileTap={{ scale: 0.95 }}
+                className="w-14 h-14 rounded-full bg-gradient-cosmic flex items-center justify-center shadow-lg hover:shadow-accent-purple/50 transition-all duration-300"
+              >
+                <Facebook size={24} className="text-white" />
+              </motion.a>
             </motion.div>
           </motion.div>
 
@@ -173,12 +149,12 @@ style={{ clipPath: "circle(50% at 50% 50%)" }}
             >
               <div className="relative w-full h-full max-w-md md:max-w-lg lg:max-w-xl">
                 {/* Glow effect behind image */}
-                <div className="absolute inset-0 bg-gradient-to-br from-accent-orange/20 to-accent-orangeLight/10 rounded-full blur-3xl -z-10"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-accent-purple/20 to-accent-blue/10 rounded-full blur-3xl -z-10"></div>
                 {/* Character Image */}
                 <div className="relative w-full h-full">
                   <Image
-                    src="/cameraman-character.png"
-                    alt="Videographer character"
+                    src="/dtecpika.png"
+                    alt="Developer character"
                     width={600}
                     height={600}
                     className="object-contain w-full h-full"
@@ -209,12 +185,12 @@ style={{ clipPath: "circle(50% at 50% 50%)" }}
                     ease: "easeInOut",
                   }}
                   whileHover={{ scale: 1.2, rotate: 360 }}
-                  className={`absolute z-20 w-12 h-12 md:w-14 md:h-14 bg-dark-lighter/80 backdrop-blur-sm rounded-xl border-2 border-accent-orange/30 flex items-center justify-center cursor-pointer hover:border-accent-orange hover:bg-accent-orange/10 transition-all duration-300`}
+                  className={`absolute z-20 w-12 h-12 md:w-14 md:h-14 bg-dark-lighter/80 backdrop-blur-sm rounded-xl border-2 border-accent-purple/30 flex items-center justify-center cursor-pointer hover:border-accent-purple hover:bg-accent-purple/10 transition-all duration-300`}
                   style={item.position}
                 >
                   <IconComponent
                     size={24}
-                    className="text-accent-orange"
+                    className="text-accent-purple"
                     strokeWidth={2}
                   />
                 </motion.div>
@@ -225,8 +201,8 @@ style={{ clipPath: "circle(50% at 50% 50%)" }}
       </div>
 
       {/* Abstract Shapes Background */}
-      <div className="absolute top-0 left-0 w-64 h-64 bg-accent-orange/10 rounded-full blur-3xl -z-10"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent-orangeLight/10 rounded-full blur-3xl -z-10"></div>
+      <div className="absolute top-0 left-0 w-64 h-64 bg-accent-purple/10 rounded-full blur-3xl -z-10"></div>
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent-blue/10 rounded-full blur-3xl -z-10"></div>
     </section>
   );
 };

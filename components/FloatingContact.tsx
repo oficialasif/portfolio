@@ -19,7 +19,7 @@ const FloatingContact = () => {
       whileTap={{ scale: 0.95 }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="fixed bottom-6 right-6 z-50 w-14 h-14 md:w-16 md:h-16 bg-gradient-orange rounded-full flex items-center justify-center shadow-2xl shadow-accent-orange/50 hover:shadow-accent-orange/70 transition-all duration-300 group cursor-pointer"
+      className="fixed bottom-6 right-6 z-50 w-14 h-14 md:w-16 md:h-16 bg-gradient-cosmic rounded-full flex items-center justify-center shadow-2xl shadow-accent-purple/50 hover:shadow-accent-purple/70 transition-all duration-300 group cursor-pointer"
       aria-label="Contact Developer"
     >
       <motion.div
@@ -41,13 +41,13 @@ const FloatingContact = () => {
         initial={{ opacity: 0, x: -10 }}
         animate={{ opacity: isHovered ? 1 : 0, x: isHovered ? 0 : -10 }}
         transition={{ duration: 0.2 }}
-        className="absolute right-full mr-4 top-1/2 transform -translate-y-1/2 whitespace-nowrap bg-dark-lighter/95 backdrop-blur-md px-4 py-2 rounded-lg border border-accent-orange/30 pointer-events-none"
+        className="absolute right-full mr-4 top-1/2 transform -translate-y-1/2 whitespace-nowrap bg-dark-lighter/95 backdrop-blur-md px-4 py-2 rounded-lg border border-accent-purple/30 pointer-events-none"
       >
         <div className="flex items-center gap-2">
           <span className="text-white font-body text-sm font-medium">
             Contact Developer
           </span>
-          <ExternalLink size={14} className="text-accent-orange" />
+          <ExternalLink size={14} className="text-accent-purple" />
         </div>
         {/* Arrow */}
         <div className="absolute right-0 top-1/2 transform translate-x-full -translate-y-1/2">

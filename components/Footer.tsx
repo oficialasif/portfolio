@@ -7,7 +7,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-accent-orange/20 bg-dark-bg/50 backdrop-blur-sm py-8 px-4 sm:px-6 lg:px-8">
+    <footer className="relative border-t border-accent-purple/20 bg-dark-bg/50 backdrop-blur-sm py-8 px-4 sm:px-6 lg:px-8">
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -26,12 +26,12 @@ const Footer = () => {
           >
             <span>Developed by</span>
             <motion.span
-              whileHover={{ scale: 1.1, color: "#FF7A00" }}
+              whileHover={{ scale: 1.1, color: "#9747FF" }}
               className="font-semibold text-white cursor-pointer transition-colors"
             >
               Asif Mahmud
             </motion.span>
-            <Github size={18} className="text-accent-orange" />
+            <Github size={18} className="text-accent-purple" />
           </a>
         </motion.div>
       </div>

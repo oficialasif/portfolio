@@ -11,12 +11,13 @@ const config: Config = {
     extend: {
       colors: {
         dark: {
-          bg: "#1A0F0A",
-          lighter: "#3D1F10",
+          bg: "#060014", // Deep Cosmic Purple
+          lighter: "#10002b", // Dark Purple
         },
         accent: {
-          orange: "#FF7A00",
-          orangeLight: "#FFB347",
+          purple: "#9747FF",
+          blue: "#00D8FF",
+          pink: "#FF0080",
         },
       },
       fontFamily: {
@@ -24,8 +25,9 @@ const config: Config = {
         body: ["var(--font-poppins)", "sans-serif"],
       },
       backgroundImage: {
-        'gradient-dark': 'linear-gradient(to bottom, #1A0F0A, #3D1F10)',
-        'gradient-orange': 'linear-gradient(to right, #FF7A00, #FFB347)',
+        'gradient-dark': 'linear-gradient(to bottom, #060014, #10002b)',
+        'gradient-cosmic': 'linear-gradient(to right, #9747FF, #00D8FF)',
+        'gradient-purple': 'linear-gradient(to right, #9747FF, #FF0080)',
       },
     },
   },

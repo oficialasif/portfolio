@@ -1,16 +1,19 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { motion } from "framer-motion";
-import { Maximize2 } from "lucide-react";
-import VideoPlayer from "./VideoPlayer";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Github, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
+import ElectricBorder from "./ElectricBorder";
 
 interface Project {
   id: number;
   title: string;
-  category: string;
   description: string;
-  videoUrl?: string; // YouTube or Google Drive URL
+  images: string[];
+  githubUrl?: string;
+  liveUrl?: string;
+  tags?: string[];
 }
 
 interface ProjectCardProps {
@@ -19,135 +22,180 @@ interface ProjectCardProps {
 }
 
 const ProjectCard = ({ project, index }: ProjectCardProps) => {
-  const [isHovered, setIsHovered] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const videoRef = useRef<HTMLIFrameElement>(null);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [direction, setDirection] = useState(0);
 
-  // Convert YouTube/Google Drive URL to embed format
-  const getEmbedUrl = (url: string, autoplay: boolean = false): string => {
-    // YouTube URL formats
-    if (url.includes("youtube.com/watch?v=")) {
-      const videoId = url.split("v=")[1]?.split("&")[0];
-      if (videoId) {
-        const baseUrl = `https://www.youtube.com/embed/${videoId}`;
-        const params = new URLSearchParams({
-          autoplay: autoplay ? "1" : "0",
-          mute: "1",
-          controls: "0",
-          rel: "0",
-          loop: autoplay ? "1" : "0",
-          ...(autoplay && { playlist: videoId }), // Required for loop to work
-        });
-        return `${baseUrl}?${params.toString()}`;
-      }
-    }
-    if (url.includes("youtu.be/")) {
-      const videoId = url.split("youtu.be/")[1]?.split("?")[0];
-      if (videoId) {
-        const baseUrl = `https://www.youtube.com/embed/${videoId}`;
-        const params = new URLSearchParams({
-          autoplay: autoplay ? "1" : "0",
-          mute: "1",
-          controls: "0",
-          rel: "0",
-          loop: autoplay ? "1" : "0",
-          ...(autoplay && { playlist: videoId }),
-        });
-        return `${baseUrl}?${params.toString()}`;
-      }
-    }
-    if (url.includes("youtube.com/embed/")) {
-      const baseUrl = url.split("?")[0];
-      const params = new URLSearchParams({
-        autoplay: autoplay ? "1" : "0",
-        mute: "1",
-        controls: "0",
-        rel: "0",
-        loop: autoplay ? "1" : "0",
-      });
-      const videoId = baseUrl.split("/embed/")[1];
-      if (autoplay && videoId) {
-        params.append("playlist", videoId);
-      }
-      return `${baseUrl}?${params.toString()}`;
-    }
-
-    // Google Drive URL formats
-    if (url.includes("drive.google.com/file/d/")) {
-      const fileId = url.split("/file/d/")[1]?.split("/")[0];
-      if (fileId) {
-        return `https://drive.google.com/file/d/${fileId}/preview?autoplay=${autoplay ? 1 : 0}`;
-      }
-    }
-    if (url.includes("drive.google.com/open?id=")) {
-      const fileId = url.split("id=")[1]?.split("&")[0];
-      if (fileId) {
-        return `https://drive.google.com/file/d/${fileId}/preview?autoplay=${autoplay ? 1 : 0}`;
-      }
-    }
-
-    return url;
+  const nextImage = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setDirection(1);
+    setCurrentImageIndex((prev) => (prev + 1) % project.images.length);
   };
 
-  const handleCardClick = () => {
-    if (project.videoUrl) {
-      setIsFullscreen(true);
-    }
+  const prevImage = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setDirection(-1);
+    setCurrentImageIndex((prev) =>
+      prev === 0 ? project.images.length - 1 : prev - 1
+    );
   };
 
-  const embedUrl = project.videoUrl ? getEmbedUrl(project.videoUrl, isHovered) : null;
+  const slideVariants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? 1000 : -1000,
+      opacity: 0,
+    }),
+    center: {
+      zIndex: 1,
+      x: 0,
+      opacity: 1,
+    },
+    exit: (direction: number) => ({
+      zIndex: 0,
+      x: direction < 0 ? 1000 : -1000,
+      opacity: 0,
+    }),
+  };
 
   return (
-    <>
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: index * 0.1 }}
-        whileHover={{ y: -10 }}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onClick={handleCardClick}
-        className="group relative overflow-hidden rounded-2xl bg-dark-lighter/50 backdrop-blur-sm border border-accent-orange/20 hover:border-accent-orange/40 transition-all duration-300 cursor-pointer aspect-video"
+    <motion.div
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      className="h-full"
+    >
+      <ElectricBorder
+        color="#7df9ff"
+        speed={1}
+        chaos={0.5}
+        thickness={2}
+        className="h-full group relative overflow-hidden rounded-2xl bg-dark-lighter/50 backdrop-blur-sm transition-all duration-300"
+        style={{ borderRadius: 16 }}
       >
-        {/* Video Container - Auto aspect ratio (16:9) */}
-        {embedUrl ? (
-          <>
-            <iframe
-              ref={videoRef}
-              src={embedUrl}
-              className="absolute inset-0 w-full h-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              title={project.title}
-            />
-            {/* Fullscreen Icon Overlay */}
-            <div className="absolute inset-0 bg-black/0 hover:bg-black/20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 pointer-events-none">
-              <div className="w-16 h-16 rounded-full bg-accent-orange/90 backdrop-blur-sm flex items-center justify-center">
-                <Maximize2 size={28} className="text-white" />
-              </div>
-            </div>
-          </>
-        ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-accent-orange/20 to-accent-orangeLight/10 flex items-center justify-center">
-            <p className="text-gray-400 font-body text-sm text-center">
-              Add video URL
-            </p>
-          </div>
-        )}
-      </motion.div>
+        {/* Image Carousel */}
+        <div className="relative aspect-video overflow-hidden bg-dark-bg">
+          <AnimatePresence initial={false} custom={direction}>
+            <motion.div
+              key={currentImageIndex}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{
+                x: { type: "spring", stiffness: 300, damping: 30 },
+                opacity: { duration: 0.2 },
+              }}
+              className="absolute inset-0"
+            >
+              <Image
+                src={project.images[currentImageIndex]}
+                alt={`${project.title} - Image ${currentImageIndex + 1}`}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              />
+            </motion.div>
+          </AnimatePresence>
 
-      {/* Fullscreen Video Modal */}
-      {project.videoUrl && (
-        <VideoPlayer
-          videoUrl={project.videoUrl}
-          isFullscreen={isFullscreen}
-          onClose={() => setIsFullscreen(false)}
-        />
-      )}
-    </>
+          {/* Navigation Arrows */}
+          {project.images.length > 1 && (
+            <>
+              <button
+                onClick={prevImage}
+                className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-accent-purple/80 z-10"
+                aria-label="Previous image"
+              >
+                <ChevronLeft size={20} className="text-white" />
+              </button>
+              <button
+                onClick={nextImage}
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-accent-purple/80 z-10"
+                aria-label="Next image"
+              >
+                <ChevronRight size={20} className="text-white" />
+              </button>
+            </>
+          )}
+
+          {/* Image Indicators */}
+          {project.images.length > 1 && (
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+              {project.images.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setDirection(idx > currentImageIndex ? 1 : -1);
+                    setCurrentImageIndex(idx);
+                  }}
+                  className={`w-2 h-2 rounded-full transition-all duration-300 ${idx === currentImageIndex
+                    ? "bg-accent-purple w-6"
+                    : "bg-white/50 hover:bg-white/80"
+                    }`}
+                  aria-label={`Go to image ${idx + 1}`}
+                />
+              ))}
+            </div>
+          )}
+
+          {/* Action Icons Overlay */}
+          <div className="absolute top-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+            {project.githubUrl && (
+              <motion.a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                className="w-10 h-10 rounded-full bg-black/70 backdrop-blur-sm flex items-center justify-center hover:bg-accent-purple transition-colors duration-300"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Github size={20} className="text-white" />
+              </motion.a>
+            )}
+            {project.liveUrl && (
+              <motion.a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                className="w-10 h-10 rounded-full bg-black/70 backdrop-blur-sm flex items-center justify-center hover:bg-accent-purple transition-colors duration-300"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <ExternalLink size={20} className="text-white" />
+              </motion.a>
+            )}
+          </div>
+        </div>
+
+        {/* Project Info */}
+        <div className="p-6">
+          <h3 className="font-heading text-2xl font-bold text-white mb-2 group-hover:text-accent-purple transition-colors duration-300">
+            {project.title}
+          </h3>
+          <p className="text-gray-400 font-body text-sm leading-relaxed line-clamp-2">
+            {project.description}
+          </p>
+
+          {/* Tags */}
+          {project.tags && project.tags.length > 0 && (
+            <div className="flex flex-wrap gap-2 mt-4">
+              {project.tags.map((tag, idx) => (
+                <span
+                  key={idx}
+                  className="px-3 py-1 text-xs font-medium text-accent-purple bg-accent-purple/10 rounded-full border border-accent-purple/20"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </ElectricBorder>
+    </motion.div>
   );
 };
 
 export default ProjectCard;
-
