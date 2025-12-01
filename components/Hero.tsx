@@ -11,8 +11,6 @@ const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentTitle, setCurrentTitle] = useState(0);
   const [displayText, setDisplayText] = useState("");
-
-
   const [isDeleting, setIsDeleting] = useState(false);
 
   const floatingIcons = [
