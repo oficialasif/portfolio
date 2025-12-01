@@ -5,13 +5,15 @@ import { Linkedin, Github, Facebook, Code, Braces, Smartphone, Palette, FileCode
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
+const titles = ["Web Developer", "UI/UX Designer"];
+
 const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentTitle, setCurrentTitle] = useState(0);
   const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
 
-  const titles = ["Web Developer", "UI/UX Designer"];
+
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const floatingIcons = [
     { icon: Code, delay: 0, position: { top: "10%", left: "15%" }, label: "HTML" },
@@ -42,7 +44,7 @@ const Hero = () => {
     }, isDeleting ? 50 : 150);
 
     return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, currentTitle, titles]);
+  }, [displayText, isDeleting, currentTitle]);
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 md:pt-32 pb-20 overflow-hidden">
